@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IHM — Fiche de Révision Complète & Corrigé TD N°3 (Univ. Jijel)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --ctt: #2563eb;
+    --uan: #0d9488;
+    --hta: #7c3aed;
+    --mad: #d97706;
+    --ar-bg: #f0fdf4;
+    --ar-border: #86efac;
+    --ar-ink: #14532d;
+    --warn-bg: #fffbeb;
+    --warn-border: #fcd34d;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Top Header & Nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 12px 20px;
+    border-bottom: 2px solid #334155;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .brand span {
+    font-size: 0.78rem;
+    color: #94a3b8;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .nav-links a, .btn-print {
+    text-decoration: none;
+    color: #e2e8f0;
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nav-links a:hover, .btn-print:hover {
+    background: #3b82f6;
+    border-color: #60a5fa;
+    color: #fff;
+  }
+  .btn-print {
+    background: #10b981;
+    border-color: #34d399;
+    color: #064e3b;
+  }
+  .btn-print:hover {
+    background: #059669;
+    color: #fff;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1180px;
+    margin: 24px auto 60px;
+    padding: 0 18px;
+  }
+
+  /* Hero Exam Overview */
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+  }
+  .hero h2 { margin: 0 0 8px; font-size: 1.5rem; }
+  .hero p { margin: 0 0 16px; color: #cbd5e1; max-width: 900px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .hero-pill strong { display: block; font-size: 0.95rem; margin-bottom: 4px; color: #93c5fd; }
+  .hero-pill small { color: #e2e8f0; font-size: 0.82rem; }
+
+  /* Section Cards */
+  .module {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .module-header {
+    padding: 18px 24px;
+    color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .module-header.ctt { background: linear-gradient(90deg, #1d4ed8, #2563eb); }
+  .module-header.uan { background: linear-gradient(90deg, #0f766e, #0d9488); }
+  .module-header.hta { background: linear-gradient(90deg, #6d28d9, #7c3aed); }
+  .module-header.mad { background: linear-gradient(90deg, #b45309, #d97706); }
+  .module-header h2 { margin: 0; font-size: 1.32rem; }
+  .badge {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .module-body {
+    padding: 24px;
+  }
+
+  /* Sub-sections */
+  h3 {
+    margin: 22px 0 10px;
+    font-size: 1.12rem;
+    color: var(--ink);
+    border-left: 4px solid var(--primary);
+    padding-left: 10px;
+  }
+  h3.uan-t { border-left-color: var(--uan); }
+  h3.hta-t { border-left-color: var(--hta); }
+  h3.mad-t { border-left-color: var(--mad); }
+  h4 { margin: 16px 0 8px; font-size: 0.98rem; color: #1e293b; }
+
+  /* Arabic Explanation Box */
+  .ar-box {
+    direction: rtl;
+    text-align: right;
+    background: var(--ar-bg);
+    border: 1px solid var(--ar-border);
+    border-right: 5px solid #16a34a;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    color: var(--ar-ink);
+    font-size: 0.95rem;
+  }
+  .ar-box strong { color: #052e16; }
+
+  /* Exam Tip / Course Cheat Sheet Box */
+  .cheatsheet {
+    background: #f8fafc;
+    border: 1.5px dashed #64748b;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 20px 0 6px;
+  }
+  .cheatsheet-title {
+    display: inline-block;
+    background: #0f172a;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    letter-spacing: 0.4px;
+  }
+  .tip-box {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-left: 4px solid #d97706;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 18px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.89rem;
+    background: #fff;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code, .mono {
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    background: #eef2ff;
+    color: #1e3a8a;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-family: 'Cascadia Code', Consolas, monospace;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  /* Diagram Containers */
+  .diagram-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 14px 0 18px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .diagram-caption {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 8px;
+    font-weight: 600;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Two-column Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .card-mini {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .card-mini h4 { margin-top: 0; color: var(--primary); }
+
+  /* MAD Fiche Card */
+  .mad-fiche {
+    border: 1.5px solid #d97706;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    margin-bottom: 14px;
+  }
+  .mad-fiche-head {
+    background: #fef3c7;
+    padding: 8px 12px;
+    font-weight: 700;
+    color: #92400e;
+    border-bottom: 1px solid #fde68a;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+  }
+  .mad-fiche-body {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+  .mad-fiche-body p { margin: 4px 0; }
+
+  /* Print Styles */
+  @media print {
+    .topbar, .btn-print { display: none !important; }
+    body { background: #fff; }
+    .module { box-shadow: none; break-inside: avoid-page; border: 1px solid #94a3b8; }
+    .diagram-box { break-inside: avoid; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<header class="topbar">
+  <div class="brand">
+    <h1>IHM — Corrigé Complet TD N°3 + Fiche de Révision (Chapitre 4)</h1>
+    <span>3ème Année Informatique • Univ. Mohammed Seddik Ben Yahia — Jijel (Cours Dr. M. LABENI)</span>
+  </div>
+  <nav class="nav-links">
+    <a href="#exo1">Exo 1 : CTT</a>
+    <a href="#exo2">Exo 2 : UAN</a>
+    <a href="#exo3a">Exo 3A : HTA (Thé)</a>
+    <a href="#exo3b">Exo 3B : HTA (ASW)</a>
+    <a href="#exo4">Exo 4 : MAD (Convert.)</a>
+    <a href="#exo5">Exo 5 : MAD (Email)</a>
+    <button class="btn-print" onclick="window.print()">Imprimer / PDF</button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- HERO SUMMARY -->
+  <section class="hero">
+    <h2>Guide Express d'Examen — Les 4 Modèles de Tâches (Chapitre 4 &amp; Série 3)</h2>
+    <p>Tout ce dont vous avez besoin pour réussir l'examen : le corrigé détaillé et exact des 6 exercices du TD N°3, suivi sous chaque exercice d'un résumé ultra-clair du cours du Dr. M. Labeni (avec explications en français et en arabe + schémas d'exemples).</p>
+    <div class="hero-grid">
+      <div class="hero-pill">
+        <strong>1. CTT (ConcurTaskTrees)</strong>
+        <small>Arbre graphique avec icônes (Abstraite, Interactive, Système, Utilisateur) + opérateurs temporels (>>, [], [>, *>, ^N) + BNF.</small>
+      </div>
+      <div class="hero-pill">
+        <strong>2. UAN (User Action Notation)</strong>
+        <small>Table à 3 colonnes pour la manipulation directe : User Actions | Interface Feedback | Interface State.</small>
+      </div>
+      <div class="hero-pill">
+        <strong>3. HTA (Hierarchical Task Analysis)</strong>
+        <small>Décomposition numérotée (0, 1, 1.1...) + Plans d'exécution (>, /, :, |, +) en forme graphique ou tabulaire.</small>
+      </div>
+      <div class="hero-pill">
+        <strong>4. MAD (Méthode Analytique)</strong>
+        <small>Fiches détaillées par tâche (Pré/Post-conditions, Exécutant) + 2 notations graphiques (Classique &amp; Alternative).</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- EXERCICE 1 : CTT -->
+  <!-- ====================================================================== -->
+  <section id="exo1" class="module">
+    <div class="module-header ctt">
+      <h2>Exercice 1 : Le modèle CTT — Convertisseur / Compteur (Dinar / Euro)</h2>
+      <span class="badge">ConcurTaskTrees + BNF</span>
+    </div>
+    <div class="module-body">
+
+      <div class="ar-box">
+        <strong>فكرة التمرين ببساطة :</strong> التطبيق يسمح للمستخدم بإدخال مبلغ باستمرار (<code>*</code>) حتى يختار التحويل إلى الأورو أو الدينار (<code>[]</code>)، فيعرض النظام النتيجة (<code>&gt;&gt;</code>). بعد <strong>3 تحويلات</strong> بالضبط (<code>^3</code>)، يتفعّل العداد (<code>Compteur</code>) الذي يطلب الضغط على زر التهيئة ثم يقوم النظام بالتحديث (<code>Mise à jour</code>)، ثم تعود الدورة من جديد (<code>*</code>). وفي <strong>أي لحظة</strong> يمكن للمستخدم الخروج وتعطيل التطبيق (<code>[&gt;</code> أو <code>*&gt;</code> في BNF).
+      </div>
+
+      <h3>1. Représentation graphique CTT (Notation CTTE du cours)</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 980 430" width="960" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <defs>
+            <!-- Cloud Icon (Abstract) -->
+            <g id="icon-abstract">
+              <path d="M-16,6 C-21,6 -24,2 -23,-2 C-22,-6 -18,-8 -14,-7 C-12,-12 -5,-14 1,-11 C5,-14 13,-12 15,-6 C20,-6 23,-2 22,2 C21,6 17,8 13,8 L-14,8 C-15,8 -16,7 -16,6 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            </g>
+            <!-- Interactive Icon (User + PC) -->
+            <g id="icon-interactive">
+              <rect x="-20" y="-12" width="40" height="24" rx="4" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+              <circle cx="-8" cy="-4" r="4" fill="#1e293b"/>
+              <path d="M-14,8 C-14,2 -2,2 -2,8" fill="#1e293b"/>
+              <rect x="3" y="-7" width="13" height="10" rx="1.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.3"/>
+              <line x1="6" y1="6" x2="13" y2="6" stroke="#0369a1" stroke-width="2"/>
+            </g>
+            <!-- System Icon (Monitor) -->
+            <g id="icon-system">
+              <rect x="-16" y="-12" width="32" height="20" rx="2.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <rect x="-12" y="-8" width="24" height="12" fill="#0ea5e9" opacity="0.35"/>
+              <line x1="-6" y1="8" x2="6" y2="8" stroke="#0284c7" stroke-width="2"/>
+              <line x1="-10" y1="12" x2="10" y2="12" stroke="#0284c7" stroke-width="2.5"/>
+            </g>
+            <!-- User Icon -->
+            <g id="icon-user">
+              <circle cx="0" cy="-6" r="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+              <path d="M-11,11 C-11,2 11,2 11,11" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+            </g>
+          </defs>
+
+          <!-- Tree Connectors -->
+          <!-- T0 to T1, T2 -->
+          <line x1="490" y1="54" x2="360" y2="112" stroke="#475569" stroke-width="1.8"/>
+          <line x1="490" y1="54" x2="820" y2="112" stroke="#475569" stroke-width="1.8"/>
+          <!-- Sibling op T1 [> T2 -->
+          <line x1="455" y1="126" x2="765" y2="126" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <rect x="590" y="113" width="42" height="24" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="611" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">[&gt;</text>
+
+          <!-- T1 to T1.1, T1.2 -->
+          <line x1="360" y1="156" x2="250" y2="215" stroke="#475569" stroke-width="1.8"/>
+          <line x1="360" y1="156" x2="710" y2="215" stroke="#475569" stroke-width="1.8"/>
+          <!-- Sibling op T1.1 >> T1.2 -->
+          <line x1="355" y1="228" x2="655" y2="228" stroke="#1d4ed8" stroke-width="1.6"/>
+          <rect x="485" y="215" width="42" height="24" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="506" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">&gt;&gt;</text>
+
+          <!-- T1.1 to T1.1.1, T1.1.2, T1.1.3 -->
+          <line x1="250" y1="260" x2="90" y2="316" stroke="#475569" stroke-width="1.8"/>
+          <line x1="250" y1="260" x2="275" y2="316" stroke="#475569" stroke-width="1.8"/>
+          <line x1="250" y1="260" x2="470" y2="316" stroke="#475569" stroke-width="1.8"/>
+          <!-- Ops under T1.1 -->
+          <line x1="138" y1="328" x2="225" y2="328" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <rect x="163" y="316" width="38" height="22" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+          <text x="182" y="331" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">[&gt;</text>
+
+          <line x1="330" y1="328" x2="420" y2="328" stroke="#1d4ed8" stroke-width="1.6"/>
+          <rect x="356" y="316" width="38" height="22" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text x="375" y="331" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">&gt;&gt;</text>
+
+          <!-- T1.1.2 to T1.1.2.1, T1.1.2.2 -->
+          <line x1="275" y1="358" x2="175" y2="395" stroke="#475569" stroke-width="1.8"/>
+          <line x1="275" y1="358" x2="375" y2="395" stroke="#475569" stroke-width="1.8"/>
+          <line x1="230" y1="402" x2="320" y2="402" stroke="#7c3aed" stroke-width="1.6"/>
+          <rect x="259" y="390" width="32" height="22" rx="5" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.4"/>
+          <text x="275" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">[]</text>
+
+          <!-- T1.2 to T1.2.1, T1.2.2 -->
+          <line x1="710" y1="260" x2="640" y2="316" stroke="#475569" stroke-width="1.8"/>
+          <line x1="710" y1="260" x2="860" y2="316" stroke="#475569" stroke-width="1.8"/>
+          <line x1="695" y1="328" x2="805" y2="328" stroke="#1d4ed8" stroke-width="1.6"/>
+          <rect x="731" y="316" width="38" height="22" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text x="750" y="331" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">&gt;&gt;</text>
+
+          <!-- NODES -->
+          <!-- T0 -->
+          <use href="#icon-abstract" x="490" y="28"/>
+          <text x="490" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">T0 : Application</text>
+
+          <!-- T1 -->
+          <use href="#icon-abstract" x="360" y="124"/>
+          <text x="360" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">T1 : Convertisseur/Compteur *</text>
+
+          <!-- T2 -->
+          <use href="#icon-interactive" x="820" y="124"/>
+          <text x="820" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">T2 : Quitter (At)</text>
+
+          <!-- T1.1 -->
+          <use href="#icon-abstract" x="250" y="226"/>
+          <text x="250" y="252" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">T1.1 : Conversion dinar/euro ³</text>
+
+          <!-- T1.2 -->
+          <use href="#icon-abstract" x="710" y="226"/>
+          <text x="710" y="252" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">T1.2 : Compteur</text>
+
+          <!-- T1.1.1 -->
+          <use href="#icon-interactive" x="90" y="328"/>
+          <text x="90" y="355" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">T1.1.1 : Saisir valeur *</text>
+          <text x="90" y="369" text-anchor="middle" font-size="10" fill="#64748b">(At)</text>
+
+          <!-- T1.1.2 -->
+          <use href="#icon-abstract" x="275" y="328"/>
+          <text x="275" y="354" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">T1.1.2 : Choix conversion</text>
+
+          <!-- T1.1.3 -->
+          <use href="#icon-system" x="470" y="328"/>
+          <text x="470" y="355" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">T1.1.3 : Valeur Convertie</text>
+          <text x="470" y="369" text-anchor="middle" font-size="10" fill="#64748b">(At)</text>
+
+          <!-- T1.1.2.1 & T1.1.2.2 -->
+          <use href="#icon-interactive" x="175" y="400"/>
+          <text x="175" y="425" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">T1.1.2.1 : En Euro (At)</text>
+
+          <use href="#icon-interactive" x="375" y="400"/>
+          <text x="375" y="425" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">T1.1.2.2 : En Dinar (At)</text>
+
+          <!-- T1.2.1 & T1.2.2 -->
+          <use href="#icon-interactive" x="640" y="328"/>
+          <text x="640" y="355" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">T1.2.1 : Bouton d'initialisation</text>
+          <text x="640" y="369" text-anchor="middle" font-size="10" fill="#64748b">(At)</text>
+
+          <use href="#icon-system" x="860" y="328"/>
+          <text x="860" y="355" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">T1.2.2 : Mise à jour</text>
+          <text x="860" y="369" text-anchor="middle" font-size="10" fill="#64748b">(At)</text>
+        </svg>
+        <div class="diagram-caption">Figure 1 : Modèle CTT du Convertisseur / Compteur (conforme aux notations CTTE du cours : *, ^3, [>, >>, [], At)</div>
+      </div>
+
+      <h3>2. Décomposition hiérarchique de T₀ (Grammaire BNF du cours — Slides 4 &amp; 6)</h3>
+      <pre>T0     ::= T1 *&gt; T2                     // Application = (Convertisseur/Compteur itératif) désactivé par Quitter
+T1     ::= (T1.1)^3 &gt;&gt; T1.2             // 3 itérations de Conversion dinar/euro activent Compteur
+T1.1   ::= (T1.1.1 *&gt; T1.1.2) &gt;&gt; T1.1.3 // Saisie continue désactivée par le Choix, puis affichage Valeur Convertie
+T1.1.2 ::= T1.1.2.1 [] T1.1.2.2         // Choix exclusif : Convertir en euro OU Convertir en dinar
+T1.2   ::= T1.2.1 &gt;&gt; T1.2.2             // Bouton d'initialisation active Mise à jour</pre>
+
+      <h3>3. Les contraintes d'application de ce système</h3>
+      <div class="grid-2">
+        <div class="card-mini">
+          <h4>Contraintes temporelles (Sémantique Lotos / BNF)</h4>
+          <ul>
+            <li><strong>Désactivation globale (<code>*&gt;</code>) :</strong> À tout moment, l'utilisateur peut activer <code>Quitter</code> et arrêter le système.</li>
+            <li><strong>Saisie itérative (<code>*&gt;</code>) :</strong> La saisie de valeur se répète en continu jusqu'au clic sur un sens de conversion.</li>
+            <li><strong>Choix exclusif (<code>[]</code>) :</strong> On choisit soit Euro, soit Dinar (jamais les deux simultanément).</li>
+            <li><strong>Activation séquentielle (<code>&gt;&gt;</code>) :</strong> <code>Valeur Convertie</code> ne s'affiche qu'après le choix du sens.</li>
+            <li><strong>Seuil de 3 itérations (<code>^3 &gt;&gt;</code>) :</strong> <code>Compteur</code> n'est activable qu'après exactement 3 conversions terminées.</li>
+            <li><strong>Boucle globale (<code>*</code>) :</strong> Après <code>Mise à jour</code>, le cycle reprend pour de nouvelles conversions.</li>
+          </ul>
+        </div>
+        <div class="card-mini">
+          <h4>Contraintes d'états (Pré-conditions &amp; Post-conditions)</h4>
+          <ul>
+            <li><strong>Pré-condition de conversion :</strong> Une valeur numérique valide doit être saisie dans le champ avant la conversion.</li>
+            <li><strong>Pré-condition du compteur :</strong> Le nombre de conversions effectuées doit être égal à 3 (<code>nb_conv == 3</code>) pour activer le bouton d'initialisation.</li>
+            <li><strong>Post-condition de <code>Valeur Convertie</code> :</strong> Le résultat converti est affiché et le compteur s'incrémente de 1.</li>
+            <li><strong>Post-condition de <code>Mise à jour</code> :</strong> Les présentations sont réinitialisées et le compteur revient à 0 (<code>nb_conv := 0</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COURSE CHEAT SHEET CTT -->
+      <div class="cheatsheet">
+        <span class="cheatsheet-title">RÉSUMÉ EXPRESS DU COURS — 5.1 CTT (Slides 2 à 10)</span>
+        <div class="grid-2">
+          <div>
+            <ul>
+              <li><strong>Définition :</strong> <em>ConcurTaskTrees</em> (outil <strong>CTTE</strong>) modélise l'interaction de façon hiérarchique + relations temporelles entre tâches sœurs.</li>
+              <li><strong>4 Catégories :</strong> Abstraite (nuage), Utilisateur (personne), Interactive (personne + PC), Système (moniteur).</li>
+              <li><strong>Modèle formel (B événementiel) :</strong> Chaque règle <code>T0 ::= T1 op T2</code> est raffinée en 2 machines B liées par un <em>invariant de collage</em> et un <em>variant</em> (outils : <strong>Atelier-B</strong>, <strong>B-Toolkit</strong>).</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <tr><th>Opérateur BNF</th><th>Signification</th><th>Opérateur BNF</th><th>Signification</th></tr>
+                <tr><td><code>T1 &gt;&gt; T2</code></td><td>Activation (séquence)</td><td><code>T1 [&gt; T2</code></td><td>Désactivation</td></tr>
+                <tr><td><code>T1 [] T2</code></td><td>Choix exclusif</td><td><code>T1 *&gt; T2</code></td><td>Désactivation d'une tâche itérative</td></tr>
+                <tr><td><code>T1 ||| T2</code></td><td>Concurrence</td><td><code>T1 |&gt; T2</code></td><td>Interruption (reprise possible)</td></tr>
+                <tr><td><code>T1 |=| T2</code></td><td>Ordre indépendant</td><td><code>[T]</code> / <code>T^N</code> / <code>At</code></td><td>Optionnelle / Finie N fois / Atomique</td></tr>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="diagram-box" style="margin:0;">
+              <svg viewBox="0 0 420 185" width="410" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+                <line x1="210" y1="36" x2="80" y2="80" stroke="#475569" stroke-width="1.5"/>
+                <line x1="210" y1="36" x2="230" y2="80" stroke="#475569" stroke-width="1.5"/>
+                <line x1="210" y1="36" x2="355" y2="80" stroke="#475569" stroke-width="1.5"/>
+                <text x="155" y="92" font-size="11" font-weight="700" fill="#1d4ed8">&gt;&gt;</text>
+                <text x="292" y="92" font-size="11" font-weight="700" fill="#dc2626">[&gt;</text>
+
+                <line x1="230" y1="112" x2="145" y2="148" stroke="#475569" stroke-width="1.5"/>
+                <line x1="230" y1="112" x2="235" y2="148" stroke="#475569" stroke-width="1.5"/>
+                <line x1="230" y1="112" x2="335" y2="148" stroke="#475569" stroke-width="1.5"/>
+                <text x="190" y="160" font-size="11" font-weight="700" fill="#7c3aed">[]</text>
+                <text x="285" y="160" font-size="11" font-weight="700" fill="#7c3aed">[]</text>
+
+                <use href="#icon-abstract" x="210" y="20" transform="scale(0.85)" transform-origin="210 20"/>
+                <text x="210" y="42" text-anchor="middle" font-size="11.5" font-weight="700">DAB</text>
+
+                <use href="#icon-abstract" x="80" y="88" transform="scale(0.8)" transform-origin="80 88"/>
+                <text x="80" y="110" text-anchor="middle" font-size="10.5" font-weight="700">Autorisation</text>
+
+                <use href="#icon-abstract" x="230" y="88" transform="scale(0.8)" transform-origin="230 88"/>
+                <text x="230" y="110" text-anchor="middle" font-size="10.5" font-weight="700">Accès *</text>
+
+                <use href="#icon-interactive" x="355" y="88" transform="scale(0.8)" transform-origin="355 88"/>
+                <text x="355" y="112" text-anchor="middle" font-size="10.5" font-weight="700">Terminer Accès</text>
+
+                <text x="145" y="165" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">Retirer</text>
+                <text x="235" y="165" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">Déposer</text>
+                <text x="335" y="165" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">Interrogation</text>
+              </svg>
+              <div class="diagram-caption">Exemple du cours (Slide 3) : Modèle CTT du DAB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- EXERCICE 2 : UAN -->
+  <!-- ====================================================================== -->
+  <section id="exo2" class="module">
+    <div class="module-header uan">
+      <h2>Exercice 2 : Le formalisme UAN (User Action Notation)</h2>
+      <span class="badge">Manipulation directe</span>
+    </div>
+    <div class="module-body">
+
+      <div class="ar-box">
+        <strong>كيف تجيب عن أي سؤال UAN في الامتحان؟</strong> دائماً ارسم جدولاً من <strong>3 أعمدة</strong>: (1) <code>User Actions</code> ماذا يفعل المستخدم بالماوس أو لوحة المفاتيح، (2) <code>Interface Feedback</code> ماذا يرى المستخدم على الشاشة (تظليل <code>!</code>، متابعة المؤشر <code>&gt;~</code>، اختفاء <code>erase</code>)، (3) <code>Interface State</code> ما الذي تغير في ذاكرة النظام (مثل <code>selected = file</code>).
+      </div>
+
+      <h3 class="uan-t">1. Tâche : Supprimer un fichier (Glisser-déposer vers la corbeille)</h3>
+      <p><em>Principe :</em> L'utilisateur pointe le fichier, maintient le clic (sélection), le glisse jusqu'à l'icône de la corbeille (<code>trash_icon</code>), puis relâche le bouton pour supprimer le fichier.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th colspan="3" style="background:#ccfbf1; color:#115e59;">Task : Supprimer un fichier (Delete file)</th></tr>
+            <tr><th style="width:32%;">User Actions</th><th style="width:40%;">Interface Feedback</th><th style="width:28%;">Interface State</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>~[file_icon] Mv</code></td>
+              <td><code>file_icon!</code><br><code>∀ file_icon' ≠ file_icon : file_icon'-!</code></td>
+              <td><code>selected = file</code></td>
+            </tr>
+            <tr>
+              <td><code>~[x, y]*</code></td>
+              <td><code>outline(file_icon) &gt;~</code></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>~[trash_icon]</code></td>
+              <td><code>outline(file_icon) &gt;~</code><br><code>trash_icon!</code></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>M^</code></td>
+              <td><code>erase(outline(file_icon))</code><br><code>erase(file_icon)</code><br><code>trash_icon-!</code> (ou <code>trash_icon!!</code> pleine)</td>
+              <td><code>selected = null</code><br><code>deleted(file) = true</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip-box">
+        <strong>Variante clavier (touche Suppr / Del) :</strong> Si l'on supprime via le clavier : ligne 1 <code>~[file_icon] Mv^</code> → Feedback <code>file_icon!</code> → State <code>selected = file</code> ; ligne 2 <code>K("Del")v^</code> → Feedback <code>erase(file_icon)</code> → State <code>selected = null, deleted(file) = true</code>.
+      </div>
+
+      <h3 class="uan-t">2. Tâche : Déplacer un fichier (Suite directe de la Slide 16 du cours)</h3>
+      <p><em>Note :</em> Les actions utilisateur ci-dessous reprennent exactement celles données à la Slide 16 de votre cours, complétées avec le Feedback et l'État.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th colspan="3" style="background:#ccfbf1; color:#115e59;">Task : Déplacer un fichier (Move file)</th></tr>
+            <tr><th style="width:32%;">User Actions</th><th style="width:40%;">Interface Feedback</th><th style="width:28%;">Interface State</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>~[file_icon] Mv</code></td>
+              <td><code>file_icon!</code><br><code>∀ file_icon' ≠ file_icon : file_icon'-!</code></td>
+              <td><code>selected = file</code></td>
+            </tr>
+            <tr>
+              <td><code>~[x, y]* ~[x', y']</code></td>
+              <td><code>outline(file_icon) &gt;~</code></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>M^</code></td>
+              <td><code>erase(outline(file_icon))</code><br><code>erase(file_icon)</code><br><code>display(file_icon) @x',y'</code></td>
+              <td><code>position(file_icon) = (x', y')</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="uan-t">3. Tâche : Supprimer plusieurs fichiers</h3>
+      <p><em>Principe :</em> L'utilisateur sélectionne un premier fichier, puis maintient la touche <code>Ctrl</code> pour en sélectionner un ou plusieurs autres (<code>+</code> = 1 ou plusieurs fois), puis glisse l'ensemble vers la corbeille (ou appuie sur <code>Del</code>).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th colspan="3" style="background:#ccfbf1; color:#115e59;">Task : Supprimer plusieurs fichiers (Delete multiple files)</th></tr>
+            <tr><th style="width:34%;">User Actions</th><th style="width:38%;">Interface Feedback</th><th style="width:28%;">Interface State</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>~[file_icon_1] Mv^</code></td>
+              <td><code>file_icon_1!</code><br><code>∀ f ≠ file_icon_1 : f-!</code></td>
+              <td><code>selected = {file_1}</code></td>
+            </tr>
+            <tr>
+              <td><code>( K("Ctrl")v ~[file_icon_i] Mv^ K("Ctrl")^ )+</code></td>
+              <td><code>file_icon_i!</code></td>
+              <td><code>selected = selected ∪ {file_i}</code></td>
+            </tr>
+            <tr>
+              <td><code>~[file_icon_k ∈ selected] Mv</code></td>
+              <td><code>∀ f ∈ selected : f!</code></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>~[x, y]*</code></td>
+              <td><code>∀ f ∈ selected : outline(f) &gt;~</code></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>~[trash_icon]</code></td>
+              <td><code>∀ f ∈ selected : outline(f) &gt;~</code><br><code>trash_icon!</code></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>M^</code></td>
+              <td><code>∀ f ∈ selected : erase(outline(f)), erase(f)</code><br><code>trash_icon-!</code></td>
+              <td><code>∀ f ∈ selected : deleted(f) = true</code><br><code>selected = ∅</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- COURSE CHEAT SHEET UAN -->
+      <div class="cheatsheet">
+        <span class="cheatsheet-title">RÉSUMÉ EXPRESS DU COURS — 5.2 UAN (Slides 11 à 16)</span>
+        <div class="grid-2">
+          <div>
+            <ul>
+              <li><strong>Rôle :</strong> Décrire les interactions élémentaires de façon <strong>précise, concise, non ambiguë et détaillée</strong>.</li>
+              <li><strong>Actions clés :</strong> <code>~</code> (déplacer curseur), <code>~[X]</code> (sur X), <code>Mv</code> (appuyer souris), <code>M^</code> (relâcher), <code>Mv^</code> (clic), <code>X"abc"</code> (saisir texte), <code>*</code> (0 ou +), <code>+</code> (1 ou +), <code>{}</code> (optionnel), <code>∀</code> (pour tout), <code>:</code> (condition : effet).</li>
+              <li><strong>Feedback clés :</strong> <code>!</code> (mis en valeur), <code>-!</code> (désélectionné), <code>!-!</code> (clignote), <code>@x,y</code> (au point x,y), <code>display(X)</code>, <code>erase(X)</code>, <code>X &gt;~</code> (suit le curseur), <code>outline(X)</code> (contour).</li>
+            </ul>
+          </div>
+          <div>
+            <div class="diagram-box" style="margin:0; text-align:left;">
+              <strong style="font-size:0.84rem; color:#0f766e;">Exemple du cours (Slide 15) : Sélectionner un fichier</strong>
+              <table style="margin-top:6px; font-size:0.8rem;">
+                <tr><th>User Actions</th><th>Interface Feedback</th><th>Interface State</th></tr>
+                <tr>
+                  <td><code>~[file_icon] Mv</code></td>
+                  <td><code>file_icon!</code><br><code>∀ file_icon' ≠ file_icon : file_icon'-!</code></td>
+                  <td><code>selected = file</code></td>
+                </tr>
+                <tr><td><code>M^</code></td><td>—</td><td>—</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- EXERCICE 3A : HTA (PREPARATION DU THE) -->
+  <!-- ====================================================================== -->
+  <section id="exo3a" class="module">
+    <div class="module-header hta">
+      <h2>Exercice 3 (Partie A) : Modèle HTA — Préparation du thé (Forme Tabulaire)</h2>
+      <span class="badge">HTA Textuelle / Tabulaire</span>
+    </div>
+    <div class="module-body">
+
+      <div class="ar-box">
+        <strong>ماذا يطلب التمرين؟</strong> أعطانا الأستاذ شجرة HTA جاهزة لتحضير الشاي + نص فيه قواعد إضافية (ماء قليل الكلس، عدم الوصول للغليان التام، ملعقة صغيرة لكل كوب إذا كان الشاي سائباً، إضافة السكر والتحريك بالملعقة قبل التقديم). المطلوب تحويل الشجرة إلى <strong>التمثيل الجدولي (Représentation textuelle / tabulaire)</strong> تماماً مثل مثال <code>Envoyer courriel</code> في الصفحة 21 من الدرس، مع دمج تلك القواعد في عمود <code>Commentaire</code>.
+      </div>
+
+      <h3 class="hta-t">Représentation textuelle (tabulaire) complète de l'arbre « Faire du thé »</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42%;">Tâches &amp; Plans</th>
+              <th style="width:20%;">Type d'action / d'entrée</th>
+              <th style="width:38%;">Commentaire (Règles du texte)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0. Faire du thé</strong><br><span style="color:#6d28d9; font-weight:600;">Plan 0 : 1 + 2 (si la théière est pleine) &gt; 3 &gt; 4 &gt; 5 (de 4 à 5 min) &gt; 6</span></td>
+              <td>Tâche racine (composée)</td>
+              <td>Activité globale de préparation du thé.</td>
+            </tr>
+            <tr>
+              <td style="padding-left:20px;"><strong>1. Faire bouillir de l'eau</strong><br><span style="color:#6d28d9; font-weight:600;">Plan 1 : 1.1 &gt; 1.2 &gt; 1.3 &gt; 1.4 (jusqu'à ce que la bouilloire bout) &gt; 1.5</span></td>
+              <td>Tâche composée</td>
+              <td>Faire chauffer l'eau pratiquement jusqu'à ébullition, <strong>mais sans l'atteindre</strong>.</td>
+            </tr>
+            <tr>
+              <td style="padding-left:38px;">1.1 Remplir la bouilloire</td>
+              <td>Action physique</td>
+              <td>Utiliser une <strong>eau peu calcaire</strong>.</td>
+            </tr>
+            <tr>
+              <td style="padding-left:38px;">1.2 Allumer le réchaud</td>
+              <td>Action physique</td>
+              <td>Mise en marche de la source de chaleur.</td>
+            </tr>
+            <tr>
+              <td style="padding-left:38px;">1.3 Mettre la bouilloire sur le réchaud</td>
+              <td>Action physique</td>
+              <td>Positionnement sur le feu.</td>
+            </tr>
+            <tr>
+              <td style="padding-left:38px;">1.4 Attendre</td>
+              <td>Attente / Surveillance</td>
+              <td>Surveiller pour arrêter juste avant l'ébullition complète.</td>
+            </tr>
+            <tr>
+              <td style="padding-left:38px;">1.5 Éteindre le gaz</td>
+              <td>Action physique</td>
+              <td>Couper la chaleur dès que l'eau est prête.</td>
+            </tr>
+            <tr>
+              <td style="padding-left:20px;"><strong>2. Vider la théière</strong></td>
+              <td>Action physique (conditionnelle)</td>
+              <td>Exécutée en parallèle avec 1 uniquement <strong>si la théière est pleine</strong>.</td>
+            </tr>
+            <tr>
+              <td style="padding-left:20px;"><strong>3. Verser l'eau</strong></td>
+              <td>Action physique</td>
+              <td>Verser l'eau chaude dans la théière (sur le thé).</td>
+            </tr>
+            <tr>
+              <td style="padding-left:20px;"><strong>4. Verser le thé</strong></td>
+              <td>Action physique</td>
+              <td>Si thé en vrac : mettre <strong>1 petite cuillère par tasse (2 à 2,5 g)</strong>.</td>
+            </tr>
+            <tr>
+              <td style="padding-left:20px;"><strong>5. Attendre</strong></td>
+              <td>Attente (Infusion)</td>
+              <td>Ne pas laisser infuser <strong>plus de 4 à 5 minutes</strong>.</td>
+            </tr>
+            <tr>
+              <td style="padding-left:20px;"><strong>6. Servir le thé</strong></td>
+              <td>Action physique</td>
+              <td><strong>Ajouter du sucre et remuer l'eau avec une cuillère</strong> avant de servir (surtout si utilisation de sachets).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip-box">
+        <strong>Remarque pédagogique :</strong> L'arbre donné dans l'énoncé place <code>3. Verser l'eau</code> avant <code>4. Verser le thé</code>, alors que le texte indique de verser l'eau <em>sur</em> le thé. Dans un examen, conservez la numérotation exacte de l'arbre fourni et ajoutez les règles du texte dans la colonne <em>Commentaire</em> (comme ci-dessus).
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- EXERCICE 3B : HTA (ASW) -->
+  <!-- ====================================================================== -->
+  <section id="exo3b" class="module">
+    <div class="module-header hta">
+      <h2>Exercice 3 (Partie B) : Modèle HTA — Contrôle de menaces sous-marines (ASW)</h2>
+      <span class="badge">Arbre HTA + Plans</span>
+    </div>
+    <div class="module-body">
+
+      <div class="ar-box">
+        <strong>تحليل نص التمرين (حرب الغواصات ASW) :</strong><br>
+        • <strong>الهدف العام (0) :</strong> مرافقة وحدة عالية القيمة (HVU) إلى نقطة اللقاء (RDV). ينقسم إلى مهمتين <strong>بالتوازي (<code>+</code>)</strong>: حماية الوحدة (1) والملاحة نحو نقطة اللقاء (2).<br>
+        • <strong>المهمة (1) :</strong> تنقسم إلى تحديد التهديدات (1.1) والرد المناسب (1.2) <strong>بالتداخل (<code>+</code>)</strong>.<br>
+        • <strong>المهمة (1.1) :</strong> المسح بحثاً عن التهديدات (1.1.1) وتصنيفها (1.1.2) <strong>في نفس الوقت (<code>+</code>)</strong>. وتصنيف التهديد (1.1.2) يتطلب عند كونه عاجلاً: قراراً (1.1.2.1) يليه عملية مراقبة وتحقيق (1.1.2.2 ثم 1.1.2.3).<br>
+        • <strong>المهمة (2) :</strong> تخطيط المسار (2.1) <strong>يليه (<code>&gt;</code>)</strong> التنسيق مع الوحدات الأخرى (2.2: الجوية، البرية، والقيادة).
+      </div>
+
+      <h3 class="hta-t">Arbre HTA correspondant</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 1020 490" width="1000" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <!-- Level 0 -->
+          <rect x="360" y="10" width="300" height="46" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="2"/>
+          <text x="510" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">0 : Escorter HVU vers le point RDV</text>
+          <text x="510" y="45" text-anchor="middle" font-size="10.5" fill="#6d28d9">(Équipe ASW : PWO, ASD, AcPS)</text>
+
+          <!-- Plan 0 -->
+          <line x1="510" y1="56" x2="510" y2="88" stroke="#334155" stroke-width="1.8"/>
+          <rect x="520" y="61" width="165" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+          <text x="602" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Plan 0 : 1 + 2 (en parallèle)</text>
+          <line x1="250" y1="88" x2="770" y2="88" stroke="#334155" stroke-width="1.8"/>
+          <line x1="250" y1="88" x2="250" y2="108" stroke="#334155" stroke-width="1.8"/>
+          <line x1="770" y1="88" x2="770" y2="108" stroke="#334155" stroke-width="1.8"/>
+
+          <!-- Level 1: 1 and 2 -->
+          <rect x="150" y="108" width="200" height="40" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+          <text x="250" y="126" text-anchor="middle" font-size="12" font-weight="700">1 : Protéger HVU</text>
+          <text x="250" y="141" text-anchor="middle" font-size="10" fill="#64748b">(Menaces sous-marines)</text>
+
+          <rect x="655" y="108" width="230" height="40" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+          <text x="770" y="126" text-anchor="middle" font-size="12" font-weight="700">2 : Naviguer vers le RDV</text>
+          <text x="770" y="141" text-anchor="middle" font-size="10" fill="#64748b">(Parcours &amp; Coordination)</text>
+
+          <!-- Plan 1 -->
+          <line x1="250" y1="148" x2="250" y2="180" stroke="#334155" stroke-width="1.8"/>
+          <rect x="260" y="153" width="205" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+          <text x="362" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Plan 1 : 1.1 + 1.2 (entrelacement)</text>
+          <line x1="150" y1="180" x2="395" y2="180" stroke="#334155" stroke-width="1.8"/>
+          <line x1="150" y1="180" x2="150" y2="200" stroke="#334155" stroke-width="1.8"/>
+          <line x1="395" y1="180" x2="395" y2="200" stroke="#334155" stroke-width="1.8"/>
+
+          <!-- Level 2 under 1 -->
+          <rect x="55" y="200" width="190" height="40" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+          <text x="150" y="218" text-anchor="middle" font-size="11.5" font-weight="700">1.1 : Identifier menaces</text>
+          <text x="150" y="233" text-anchor="middle" font-size="10" fill="#64748b">(Sonar / Détection)</text>
+
+          <rect x="300" y="200" width="190" height="40" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+          <text x="395" y="218" text-anchor="middle" font-size="11.5" font-weight="700">1.2 : Répondre de façon</text>
+          <text x="395" y="233" text-anchor="middle" font-size="11" font-weight="700">appropriée aux menaces</text>
+          <line x1="305" y1="246" x2="485" y2="246" stroke="#334155" stroke-width="2.5"/>
+
+          <!-- Plan 1.1 -->
+          <line x1="150" y1="240" x2="150" y2="276" stroke="#334155" stroke-width="1.8"/>
+          <rect x="160" y="246" width="235" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+          <text x="277" y="261" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">Plan 1.1 : 1.1.1 + 1.1.2 (simultané, répété)</text>
+          <line x1="85" y1="276" x2="265" y2="276" stroke="#334155" stroke-width="1.8"/>
+          <line x1="85" y1="276" x2="85" y2="296" stroke="#334155" stroke-width="1.8"/>
+          <line x1="265" y1="276" x2="265" y2="296" stroke="#334155" stroke-width="1.8"/>
+
+          <!-- Level 3 under 1.1 -->
+          <rect x="12" y="296" width="146" height="44" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+          <text x="85" y="315" text-anchor="middle" font-size="11" font-weight="700">1.1.1 : Scanner</text>
+          <text x="85" y="330" text-anchor="middle" font-size="10" fill="#475569">menaces possibles</text>
+          <line x1="18" y1="346" x2="152" y2="346" stroke="#334155" stroke-width="2.5"/>
+
+          <rect x="180" y="296" width="170" height="44" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+          <text x="265" y="315" text-anchor="middle" font-size="11" font-weight="700">1.1.2 : Classifier</text>
+          <text x="265" y="330" text-anchor="middle" font-size="10" fill="#475569">les menaces</text>
+
+          <!-- Plan 1.1.2 -->
+          <line x1="265" y1="340" x2="265" y2="386" stroke="#334155" stroke-width="1.8"/>
+          <rect x="274" y="348" width="290" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+          <text x="419" y="364" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Plan 1.1.2 : Si menace urgente alors 1.1.2.1 &gt; 1.1.2.2 &gt; 1.1.2.3</text>
+          <line x1="115" y1="386" x2="415" y2="386" stroke="#334155" stroke-width="1.8"/>
+          <line x1="115" y1="386" x2="115" y2="406" stroke="#334155" stroke-width="1.8"/>
+          <line x1="265" y1="386" x2="265" y2="406" stroke="#334155" stroke-width="1.8"/>
+          <line x1="415" y1="386" x2="415" y2="406" stroke="#334155" stroke-width="1.8"/>
+
+          <!-- Level 4 under 1.1.2 -->
+          <rect x="45" y="406" width="140" height="44" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+          <text x="115" y="425" text-anchor="middle" font-size="10.5" font-weight="700">1.1.2.1 : Décider</text>
+          <text x="115" y="440" text-anchor="middle" font-size="9.5" fill="#475569">(menace urgente)</text>
+          <line x1="50" y1="456" x2="180" y2="456" stroke="#334155" stroke-width="2.5"/>
+
+          <rect x="195" y="406" width="140" height="44" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+          <text x="265" y="425" text-anchor="middle" font-size="10.5" font-weight="700">1.1.2.2 : Contrôler</text>
+          <text x="265" y="440" text-anchor="middle" font-size="9.5" fill="#475569">(processus contrôle)</text>
+          <line x1="200" y1="456" x2="330" y2="456" stroke="#334155" stroke-width="2.5"/>
+
+          <rect x="345" y="406" width="140" height="44" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+          <text x="415" y="425" text-anchor="middle" font-size="10.5" font-weight="700">1.1.2.3 : Investiguer</text>
+          <text x="415" y="440" text-anchor="middle" font-size="9.5" fill="#475569">(investigation)</text>
+          <line x1="350" y1="456" x2="480" y2="456" stroke="#334155" stroke-width="2.5"/>
+
+          <!-- Plan 2 -->
+          <line x1="770" y1="148" x2="770" y2="180" stroke="#334155" stroke-width="1.8"/>
+          <rect x="780" y="153" width="160" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+          <text x="860" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Plan 2 : 2.1 &gt; 2.2 (séquence)</text>
+          <line x1="635" y1="180" x2="875" y2="180" stroke="#334155" stroke-width="1.8"/>
+          <line x1="635" y1="180" x2="635" y2="200" stroke="#334155" stroke-width="1.8"/>
+          <line x1="875" y1="180" x2="875" y2="200" stroke="#334155" stroke-width="1.8"/>
+
+          <!-- Level 2 under 2 -->
+          <rect x="545" y="200" width="180" height="44" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+          <text x="635" y="218" text-anchor="middle" font-size="11" font-weight="700">2.1 : Planifier parcours</text>
+          <text x="635" y="233" text-anchor="middle" font-size="9.5" fill="#475569">(selon menaces courantes)</text>
+          <line x1="550" y1="250" x2="720" y2="250" stroke="#334155" stroke-width="2.5"/>
+
+          <rect x="780" y="200" width="190" height="44" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+          <text x="875" y="218" text-anchor="middle" font-size="11" font-weight="700">2.2 : Coordonner avec</text>
+          <text x="875" y="233" text-anchor="middle" font-size="10.5" font-weight="700">les autres unités (RDV)</text>
+
+          <!-- Plan 2.2 -->
+          <line x1="875" y1="244" x2="875" y2="280" stroke="#334155" stroke-width="1.8"/>
+          <rect x="730" y="250" width="135" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+          <text x="797" y="265" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">Plan 2.2 : 1 / 2 / 3</text>
+          <line x1="650" y1="280" x2="960" y2="280" stroke="#334155" stroke-width="1.8"/>
+          <line x1="650" y1="280" x2="650" y2="300" stroke="#334155" stroke-width="1.8"/>
+          <line x1="805" y1="280" x2="805" y2="300" stroke="#334155" stroke-width="1.8"/>
+          <line x1="960" y1="280" x2="960" y2="300" stroke="#334155" stroke-width="1.8"/>
+
+          <!-- Level 3 under 2.2 -->
+          <rect x="585" y="300" width="130" height="40" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+          <text x="650" y="318" text-anchor="middle" font-size="10.5" font-weight="700">2.2.1 : Unité</text>
+          <text x="650" y="333" text-anchor="middle" font-size="10" fill="#475569">aérienne</text>
+          <line x1="590" y1="346" x2="710" y2="346" stroke="#334155" stroke-width="2.5"/>
+
+          <rect x="740" y="300" width="130" height="40" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+          <text x="805" y="318" text-anchor="middle" font-size="10.5" font-weight="700">2.2.2 : Unité</text>
+          <text x="805" y="333" text-anchor="middle" font-size="10" fill="#475569">terrestre</text>
+          <line x1="745" y1="346" x2="865" y2="346" stroke="#334155" stroke-width="2.5"/>
+
+          <rect x="895" y="300" width="120" height="40" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+          <text x="955" y="318" text-anchor="middle" font-size="10.5" font-weight="700">2.2.3 : Unité de</text>
+          <text x="955" y="333" text-anchor="middle" font-size="10" fill="#475569">commandement</text>
+          <line x1="900" y1="346" x2="1010" y2="346" stroke="#334155" stroke-width="2.5"/>
+        </svg>
+        <div class="diagram-caption">Figure 2 : Arbre HTA du contrôle de menaces sous-marines (ASW). Le trait épais sous une boîte indique une tâche élémentaire (feuille).</div>
+      </div>
+
+      <!-- COURSE CHEAT SHEET HTA -->
+      <div class="cheatsheet">
+        <span class="cheatsheet-title">RÉSUMÉ EXPRESS DU COURS — 5.3.1 HTA (Slides 17 à 21)</span>
+        <div class="grid-2">
+          <div>
+            <ul>
+              <li><strong>Numérotation :</strong> Racine = <code>0</code> ; sous-tâches = <code>1, 2, 3...</code> ; niveau suivant = <code>parent.1, parent.2...</code></li>
+              <li><strong>Plan obligatoire :</strong> Tout nœud décomposé possède un <em>Plan</em> expliquant l'ordre d'exécution.</li>
+              <li><strong>Double représentation :</strong> Graphique (arbre) et Textuelle (tableau avec colonnes Tâches, Type d'entrée, Commentaire).</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <tr><th>Notation</th><th>Type d'exécution</th><th>Signification</th></tr>
+                <tr><td><code>1 &gt; 2 &gt; 3</code></td><td>Séquentielle</td><td>Dans l'ordre strict.</td></tr>
+                <tr><td><code>1 / 2 / 3</code></td><td>Non séquentielle</td><td>Toutes, peu importe l'ordre.</td></tr>
+                <tr><td><code>1 : 2 : 3</code></td><td>Libre</td><td>Au moins une, ordre libre.</td></tr>
+                <tr><td><code>1 | 2 | 3</code></td><td>Choix</td><td>Une seule des opérations.</td></tr>
+                <tr><td><code>1 + 2 + 3</code></td><td>Concurrente</td><td>En même temps (simultané ou parallèle/entrelacé).</td></tr>
+                <tr><td><code>si X alors 1 sinon 2</code></td><td>Conditionnelle</td><td>Selon la condition X.</td></tr>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="diagram-box" style="margin:0;">
+              <svg viewBox="0 0 380 180" width="370" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+                <rect x="130" y="8" width="120" height="32" rx="4" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.6"/>
+                <text x="190" y="28" text-anchor="middle" font-size="11" font-weight="700">0 : Envoyer courriel</text>
+                <line x1="190" y1="40" x2="190" y2="70" stroke="#334155" stroke-width="1.4"/>
+                <text x="200" y="59" font-size="9.5" font-weight="700" fill="#92400e">Plan 0: 1(au besoin) 2 &gt; (3/4/5) &gt; 6 &gt; 7</text>
+                <line x1="45" y1="70" x2="335" y2="70" stroke="#334155" stroke-width="1.4"/>
+                <line x1="45" y1="70" x2="45" y2="88" stroke="#334155" stroke-width="1.4"/>
+                <line x1="145" y1="70" x2="145" y2="88" stroke="#334155" stroke-width="1.4"/>
+                <line x1="245" y1="70" x2="245" y2="88" stroke="#334155" stroke-width="1.4"/>
+                <line x1="335" y1="70" x2="335" y2="88" stroke="#334155" stroke-width="1.4"/>
+                <rect x="10" y="88" width="70" height="28" rx="4" fill="#fff" stroke="#334155"/>
+                <text x="45" y="106" text-anchor="middle" font-size="9.5">1. Compte</text>
+                <rect x="105" y="88" width="80" height="28" rx="4" fill="#fff" stroke="#6d28d9"/>
+                <text x="145" y="106" text-anchor="middle" font-size="9.5">3. En-tête</text>
+                <rect x="205" y="88" width="80" height="28" rx="4" fill="#fff" stroke="#334155"/>
+                <text x="245" y="106" text-anchor="middle" font-size="9.5">4. Corps</text>
+                <rect x="300" y="88" width="70" height="28" rx="4" fill="#fff" stroke="#334155"/>
+                <text x="335" y="106" text-anchor="middle" font-size="9.5">7. Envoyer</text>
+                <line x1="145" y1="116" x2="145" y2="142" stroke="#334155" stroke-width="1.4"/>
+                <text x="155" y="133" font-size="9.5" font-weight="700" fill="#92400e">Plan 3 : 1 / 2</text>
+                <line x1="95" y1="142" x2="195" y2="142" stroke="#334155" stroke-width="1.4"/>
+                <rect x="55" y="148" width="80" height="24" rx="4" fill="#f8fafc" stroke="#334155"/>
+                <text x="95" y="164" text-anchor="middle" font-size="9">3.1 Destinat.</text>
+                <rect x="155" y="148" width="80" height="24" rx="4" fill="#f8fafc" stroke="#334155"/>
+                <text x="195" y="164" text-anchor="middle" font-size="9">3.2 Objet</text>
+              </svg>
+              <div class="diagram-caption">Exemple du cours (Slide 20) : HTA « Envoyer un courriel »</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- EXERCICE 4 : MAD (CONVERTISSEUR D'UNITES) -->
+  <!-- ====================================================================== -->
+  <section id="exo4" class="module">
+    <div class="module-header mad">
+      <h2>Exercice 4 : Modèle MAD — Convertisseur d'unités (Euro &lt;&lt;--&gt;&gt; Franc)</h2>
+      <span class="badge">MAD + Toutes les Décorations</span>
+    </div>
+    <div class="module-body">
+
+      <div class="ar-box">
+        <strong>ما هي «Décorations» المطلوبة في نموذج MAD؟</strong> هي كل المعلومات التي تزين شجرة MAD: <strong>المُنفّذ (Exécutant)</strong> لكل مهمة (<code>Abstrait</code>, <code>Utilisateur</code>, <code>Interactif</code>, <code>Système</code>)، <strong>التركيب الزمني (Constructeur)</strong> (<code>SEQ</code>, <code>ALT</code>)، <strong>الخصائص (Attributs)</strong> (مثل <code>@</code> للتكرار)، و<strong>بطاقة الوصف (Fiche MAD)</strong> التي تحدد الحالة الأولية والشرط القبلي والنتيجة والشرط البعدي.
+      </div>
+
+      <h3 class="mad-t">1. Arbre MAD avec toutes les décorations (Constructeurs, Attributs &amp; Exécutants)</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 340" width="900" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <!-- Root Box -->
+          <rect x="20" y="135" width="215" height="62" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <text x="127" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">0. Conversion_Franc_Euro</text>
+          <text x="127" y="173" text-anchor="middle" font-size="10.5" fill="#92400e">Exécutant : Abstrait</text>
+          <text x="127" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Attribut : @ (itérative)</text>
+
+          <!-- SEQ Branch -->
+          <line x1="235" y1="166" x2="295" y2="166" stroke="#334155" stroke-width="2"/>
+          <rect x="245" y="154" width="42" height="22" rx="4" fill="#1e293b"/>
+          <text x="266" y="169" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">SEQ</text>
+
+          <line x1="295" y1="55" x2="295" y2="285" stroke="#334155" stroke-width="2"/>
+          <line x1="295" y1="55" x2="345" y2="55" stroke="#334155" stroke-width="2"/>
+          <line x1="295" y1="166" x2="345" y2="166" stroke="#334155" stroke-width="2"/>
+          <line x1="295" y1="285" x2="345" y2="285" stroke="#334155" stroke-width="2"/>
+
+          <!-- Task 1: Saisir Valeur -->
+          <rect x="345" y="25" width="245" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="467" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Saisir Valeur_Conversion</text>
+          <text x="467" y="61" text-anchor="middle" font-size="10" fill="#1d4ed8">Exécutant : Utilisateur / Interactif</text>
+          <text x="467" y="76" text-anchor="middle" font-size="9.5" fill="#475569">Attribut : @ (modifiable) | Champ texte</text>
+
+          <!-- Task 2: Choisir Conversion -->
+          <rect x="345" y="136" width="215" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="452" y="157" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">2. Choisir_Conversion</text>
+          <text x="452" y="173" text-anchor="middle" font-size="10" fill="#92400e">Exécutant : Abstrait</text>
+          <text x="452" y="187" text-anchor="middle" font-size="9.5" fill="#475569">(Choix du sens de conversion)</text>
+
+          <!-- ALT Branch from Task 2 -->
+          <line x1="560" y1="166" x2="625" y2="166" stroke="#334155" stroke-width="2"/>
+          <rect x="572" y="154" width="42" height="22" rx="4" fill="#7c3aed"/>
+          <text x="593" y="169" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">ALT</text>
+
+          <line x1="625" y1="120" x2="625" y2="212" stroke="#334155" stroke-width="2"/>
+          <line x1="625" y1="120" x2="660" y2="120" stroke="#334155" stroke-width="2"/>
+          <line x1="625" y1="212" x2="660" y2="212" stroke="#334155" stroke-width="2"/>
+
+          <!-- 2.1 Conversion_Franc -->
+          <rect x="660" y="92" width="235" height="56" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+          <text x="777" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">2.1 Conversion_Franc</text>
+          <text x="777" y="128" text-anchor="middle" font-size="10" fill="#15803d">Exécutant : Interactif</text>
+          <text x="777" y="141" text-anchor="middle" font-size="9.5" fill="#475569">Clic bouton « Convertir en Franc »</text>
+
+          <!-- 2.2 Conversion_Euro -->
+          <rect x="660" y="184" width="235" height="56" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+          <text x="777" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">2.2 Conversion_Euro</text>
+          <text x="777" y="220" text-anchor="middle" font-size="10" fill="#15803d">Exécutant : Interactif</text>
+          <text x="777" y="233" text-anchor="middle" font-size="9.5" fill="#475569">Clic bouton « Convertir en Euro »</text>
+
+          <!-- Task 3: Valeur_Convertie -->
+          <rect x="345" y="255" width="245" height="60" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="467" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0c4a6e">3. Valeur_Convertie</text>
+          <text x="467" y="291" text-anchor="middle" font-size="10" fill="#0369a1">Exécutant : Système</text>
+          <text x="467" y="306" text-anchor="middle" font-size="9.5" fill="#475569">Calcul &amp; affichage du résultat (ex: 655.97 F)</text>
+        </svg>
+        <div class="diagram-caption">Figure 3 : Représentation MAD du Convertisseur Euro &lt;&lt;--&gt;&gt; Franc avec décorations (Exécutants, SEQ, ALT, @)</div>
+      </div>
+
+      <h3 class="mad-t">2. Fiches descriptives MAD (Structure complète de la Slide 22)</h3>
+      <div class="grid-2">
+        <div class="mad-fiche">
+          <div class="mad-fiche-head"><span>Tâche 0 : Conversion_Franc_Euro</span><span>Exécutant : Abstrait | Attribut : @</span></div>
+          <div class="mad-fiche-body">
+            <p><strong>But :</strong> Convertir une somme entre Euro et Franc.</p>
+            <p><strong>État initial :</strong> Interface du convertisseur ouverte, champ vide ou valeur précédente.</p>
+            <p><strong>Préconditions :</strong> Application lancée et prête.</p>
+            <p><strong>Corps :</strong> <code>SEQ (1. Valeur_Conversion, 2. Choisir_Conversion, 3. Valeur_Convertie)</code>.</p>
+            <p><strong>État final / Résultat :</strong> Valeur convertie affichée à l'écran.</p>
+            <p><strong>Postconditions :</strong> Résultat exact correspondant au taux de change (1 € = 655.97 F dans l'interface).</p>
+          </div>
+        </div>
+        <div class="mad-fiche">
+          <div class="mad-fiche-head"><span>Tâche 1 : Valeur_Conversion</span><span>Exécutant : Utilisateur (puis Interactif) | @</span></div>
+          <div class="mad-fiche-body">
+            <p><strong>But :</strong> Définir et saisir la valeur numérique à convertir.</p>
+            <p><strong>État initial :</strong> Zone de champ « Valeur à convertir ».</p>
+            <p><strong>Préconditions :</strong> Champ de saisie actif / accessible.</p>
+            <p><strong>Corps :</strong> Tâche élémentaire (saisie clavier dans le champ).</p>
+            <p><strong>État final / Résultat :</strong> Champ contenant une valeur numérique <code>V</code>.</p>
+            <p><strong>Postconditions :</strong> <code>V</code> est un nombre valide (non vide).</p>
+          </div>
+        </div>
+        <div class="mad-fiche">
+          <div class="mad-fiche-head"><span>Tâche 2.1 / 2.2 : Conversion_Franc / Euro</span><span>Exécutant : Interactif</span></div>
+          <div class="mad-fiche-body">
+            <p><strong>But :</strong> Déclencher la conversion vers les Francs (2.1) ou vers les Euros (2.2).</p>
+            <p><strong>État initial :</strong> Boutons « Convertir en Franc » et « Convertir en Euro » visibles.</p>
+            <p><strong>Préconditions :</strong> Une valeur numérique <code>V</code> a été saisie.</p>
+            <p><strong>Corps :</strong> Tâche élémentaire (clic souris sur le bouton choisi via <code>ALT</code>).</p>
+            <p><strong>État final / Résultat :</strong> Demande de conversion transmise au système.</p>
+            <p><strong>Postconditions :</strong> Sens de conversion fixé.</p>
+          </div>
+        </div>
+        <div class="mad-fiche">
+          <div class="mad-fiche-head"><span>Tâche 3 : Valeur_Convertie</span><span>Exécutant : Système</span></div>
+          <div class="mad-fiche-body">
+            <p><strong>But :</strong> Calculer et afficher le montant converti.</p>
+            <p><strong>État initial :</strong> Valeur <code>V</code> + sens de conversion choisi.</p>
+            <p><strong>Préconditions :</strong> Clic effectué sur l'un des deux boutons.</p>
+            <p><strong>Corps :</strong> Tâche élémentaire système (calcul arithmétique + affichage).</p>
+            <p><strong>État final / Résultat :</strong> Étiquette mise à jour (ex. <code>= 655.97 francs</code>).</p>
+            <p><strong>Postconditions :</strong> Le résultat est visible par l'utilisateur.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- EXERCICE 5 : MAD (ENVOYER UN EMAIL - LES DEUX VERSIONS) -->
+  <!-- ====================================================================== -->
+  <section id="exo5" class="module">
+    <div class="module-header mad">
+      <h2>Exercice 5 : Modèle MAD — Envoyer un email (Les deux versions)</h2>
+      <span class="badge">Version 1 Classique &amp; Version 2 Alternative</span>
+    </div>
+    <div class="module-body">
+
+      <div class="ar-box">
+        <strong>شرح التمرين 5 :</strong> إرسال إيميل يتم بطريقتين متبادلتين (<code>ALT</code>): إما <strong>إرسال إيميل جديد</strong> (إنشاء ثم تحرير ثم إرسال — <code>SEQ</code>)، أو <strong>إرسال إيميل مسودة (brouillon)</strong> (استرجاع من المسودات ثم تحرير ثم إرسال — <code>SEQ</code>). وبما أن المسودة محرّرة جزئياً من قبل، فإن تحريرها يكون إما <strong>بتعديل</strong> المحتوى أو <strong>إكماله</strong> (<code>ALT</code> أو <code>Alternative non stricte</code> إذا أمكن القيام بالاثنين معاً).
+      </div>
+
+      <h3 class="mad-t">Version 1 : Notation MAD Classique (Style Slide 24 du cours)</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 350" width="900" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <!-- Root -->
+          <rect x="16" y="150" width="145" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <text x="88" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">0. Envoyer un email</text>
+
+          <!-- ALT -->
+          <line x1="161" y1="172" x2="225" y2="172" stroke="#334155" stroke-width="2"/>
+          <rect x="172" y="160" width="42" height="22" rx="4" fill="#7c3aed"/>
+          <text x="193" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">ALT</text>
+
+          <line x1="225" y1="80" x2="225" y2="260" stroke="#334155" stroke-width="2"/>
+          <line x1="225" y1="80" x2="260" y2="80" stroke="#334155" stroke-width="2"/>
+          <line x1="225" y1="260" x2="260" y2="260" stroke="#334155" stroke-width="2"/>
+
+          <!-- Branch 1: Nouvel email -->
+          <rect x="260" y="58" width="185" height="44" rx="6" fill="#fff" stroke="#d97706" stroke-width="1.8"/>
+          <text x="352" y="84" text-anchor="middle" font-size="11.5" font-weight="700">1. Envoyer un nouvel email</text>
+
+          <!-- SEQ 1 -->
+          <line x1="445" y1="80" x2="505" y2="80" stroke="#334155" stroke-width="1.8"/>
+          <rect x="455" y="69" width="40" height="20" rx="4" fill="#1e293b"/>
+          <text x="475" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">SEQ</text>
+          <line x1="505" y1="30" x2="505" y2="130" stroke="#334155" stroke-width="1.8"/>
+          <line x1="505" y1="30" x2="540" y2="30" stroke="#334155" stroke-width="1.8"/>
+          <line x1="505" y1="80" x2="540" y2="80" stroke="#334155" stroke-width="1.8"/>
+          <line x1="505" y1="130" x2="540" y2="130" stroke="#334155" stroke-width="1.8"/>
+
+          <rect x="540" y="14" width="185" height="32" rx="5" fill="#f8fafc" stroke="#334155"/>
+          <text x="632" y="34" text-anchor="middle" font-size="11">1.1 Créer un nouvel email</text>
+
+          <rect x="540" y="64" width="185" height="32" rx="5" fill="#f8fafc" stroke="#334155"/>
+          <text x="632" y="84" text-anchor="middle" font-size="11">1.2 Éditer le nouvel email</text>
+
+          <rect x="540" y="114" width="185" height="32" rx="5" fill="#f8fafc" stroke="#334155"/>
+          <text x="632" y="134" text-anchor="middle" font-size="11">1.3 Envoyer le nouvel email</text>
+
+          <!-- Branch 2: Email-brouillon -->
+          <rect x="260" y="238" width="185" height="44" rx="6" fill="#fff" stroke="#d97706" stroke-width="1.8"/>
+          <text x="352" y="264" text-anchor="middle" font-size="11.5" font-weight="700">2. Envoyer email-brouillon</text>
+
+          <!-- SEQ 2 -->
+          <line x1="445" y1="260" x2="505" y2="260" stroke="#334155" stroke-width="1.8"/>
+          <rect x="455" y="249" width="40" height="20" rx="4" fill="#1e293b"/>
+          <text x="475" y="263" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">SEQ</text>
+          <line x1="505" y1="196" x2="505" y2="320" stroke="#334155" stroke-width="1.8"/>
+          <line x1="505" y1="196" x2="540" y2="196" stroke="#334155" stroke-width="1.8"/>
+          <line x1="505" y1="260" x2="540" y2="260" stroke="#334155" stroke-width="1.8"/>
+          <line x1="505" y1="320" x2="540" y2="320" stroke="#334155" stroke-width="1.8"/>
+
+          <rect x="540" y="180" width="185" height="34" rx="5" fill="#f8fafc" stroke="#334155"/>
+          <text x="632" y="201" text-anchor="middle" font-size="10.5">2.1 Reprendre un brouillon</text>
+
+          <rect x="540" y="243" width="185" height="34" rx="5" fill="#fff" stroke="#d97706" stroke-width="1.6"/>
+          <text x="632" y="264" text-anchor="middle" font-size="10.5" font-weight="700">2.2 Éditer le brouillon</text>
+
+          <rect x="540" y="304" width="185" height="32" rx="5" fill="#f8fafc" stroke="#334155"/>
+          <text x="632" y="324" text-anchor="middle" font-size="10.5">2.3 Envoyer le brouillon</text>
+
+          <!-- ALT under 2.2 -->
+          <line x1="725" y1="260" x2="770" y2="260" stroke="#334155" stroke-width="1.8"/>
+          <rect x="730" y="249" width="36" height="20" rx="4" fill="#7c3aed"/>
+          <text x="748" y="263" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">ALT</text>
+          <line x1="770" y1="232" x2="770" y2="288" stroke="#334155" stroke-width="1.8"/>
+          <line x1="770" y1="232" x2="790" y2="232" stroke="#334155" stroke-width="1.8"/>
+          <line x1="770" y1="288" x2="790" y2="288" stroke="#334155" stroke-width="1.8"/>
+
+          <rect x="790" y="217" width="118" height="30" rx="5" fill="#f8fafc" stroke="#334155"/>
+          <text x="849" y="236" text-anchor="middle" font-size="10">2.2.1 Modifier</text>
+
+          <rect x="790" y="273" width="118" height="30" rx="5" fill="#f8fafc" stroke="#334155"/>
+          <text x="849" y="292" text-anchor="middle" font-size="10">2.2.2 Compléter</text>
+        </svg>
+        <div class="diagram-caption">Figure 4 : Exercice 5 — MAD Version 1 (Classique avec SEQ et ALT)</div>
+      </div>
+
+      <h3 class="mad-t">Version 2 : Notation MAD Alternative (Style Slide 25 du cours)</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 340" width="900" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+            </marker>
+          </defs>
+
+          <!-- Root -->
+          <text x="460" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Envoyer un email</text>
+
+          <!-- Alternative (double arrow from root) -->
+          <line x1="460" y1="38" x2="230" y2="95" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+          <line x1="460" y1="38" x2="690" y2="95" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="460" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">(Alternative stricte)</text>
+
+          <!-- Level 1 Left -->
+          <text x="230" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Envoyer un nouvel email</text>
+          <!-- Sequence bracket left -->
+          <line x1="230" y1="126" x2="230" y2="150" stroke="#334155" stroke-width="1.8"/>
+          <line x1="75" y1="150" x2="385" y2="150" stroke="#334155" stroke-width="1.8"/>
+          <line x1="75" y1="150" x2="75" y2="174" stroke="#334155" stroke-width="1.8"/>
+          <line x1="230" y1="150" x2="230" y2="174" stroke="#334155" stroke-width="1.8"/>
+          <line x1="385" y1="150" x2="385" y2="174" stroke="#334155" stroke-width="1.8"/>
+
+          <text x="75" y="192" text-anchor="middle" font-size="11.5" fill="#0f172a">Créer un</text>
+          <text x="75" y="207" text-anchor="middle" font-size="11.5" fill="#0f172a">nouvel email</text>
+
+          <text x="230" y="192" text-anchor="middle" font-size="11.5" fill="#0f172a">Éditer le</text>
+          <text x="230" y="207" text-anchor="middle" font-size="11.5" fill="#0f172a">nouvel email</text>
+
+          <text x="385" y="192" text-anchor="middle" font-size="11.5" fill="#0f172a">Envoyer le</text>
+          <text x="385" y="207" text-anchor="middle" font-size="11.5" fill="#0f172a">nouvel email</text>
+
+          <!-- Level 1 Right -->
+          <text x="690" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Envoyer un email-brouillon</text>
+          <!-- Sequence bracket right -->
+          <line x1="690" y1="126" x2="690" y2="150" stroke="#334155" stroke-width="1.8"/>
+          <line x1="540" y1="150" x2="840" y2="150" stroke="#334155" stroke-width="1.8"/>
+          <line x1="540" y1="150" x2="540" y2="174" stroke="#334155" stroke-width="1.8"/>
+          <line x1="690" y1="150" x2="690" y2="174" stroke="#334155" stroke-width="1.8"/>
+          <line x1="840" y1="150" x2="840" y2="174" stroke="#334155" stroke-width="1.8"/>
+
+          <text x="540" y="192" text-anchor="middle" font-size="11.5" fill="#0f172a">Reprendre</text>
+          <text x="540" y="207" text-anchor="middle" font-size="11.5" fill="#0f172a">un brouillon</text>
+
+          <text x="690" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Éditer</text>
+          <text x="690" y="207" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">le brouillon</text>
+
+          <text x="840" y="192" text-anchor="middle" font-size="11.5" fill="#0f172a">Envoyer</text>
+          <text x="840" y="207" text-anchor="middle" font-size="11.5" fill="#0f172a">le brouillon</text>
+
+          <!-- Alternative under Éditer le brouillon -->
+          <line x1="690" y1="218" x2="605" y2="278" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+          <line x1="690" y1="218" x2="775" y2="278" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+          <!-- Slashes for alternative non stricte (optional note) -->
+          <text x="690" y="266" text-anchor="middle" font-size="9.5" fill="#7c3aed" font-weight="700">(Alternative)</text>
+
+          <text x="605" y="298" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Modifier le</text>
+          <text x="605" y="313" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">contenu</text>
+
+          <text x="775" y="298" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Compléter le</text>
+          <text x="775" y="313" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">contenu</text>
+        </svg>
+        <div class="diagram-caption">Figure 5 : Exercice 5 — MAD Version 2 (Notation alternative avec flèches d'alternative et crochets de séquence)</div>
+      </div>
+
+      <!-- COURSE CHEAT SHEET MAD -->
+      <div class="cheatsheet">
+        <span class="cheatsheet-title">RÉSUMÉ EXPRESS DU COURS — 5.3.2 MAD (Slides 22 à 25)</span>
+        <div class="grid-2">
+          <div>
+            <ul>
+              <li><strong>Différence HTA vs MAD :</strong> Même décomposition hiérarchique, mais MAD décrit chaque nœud en profondeur (<strong>État initial, Préconditions, Corps, État final, Résultat, Postconditions</strong>).</li>
+              <li><strong>Opérateurs MAD :</strong> <code>SEQ</code> (séquence), <code>ALT</code> (choix exclusif), <code>PAR</code> (parallèle par 1 personne), <code>SIM</code> (simultané par plusieurs personnes), <code>ET/OU</code> (autant que désiré).</li>
+              <li><strong>Attributs :</strong> <code>FAC</code> (facultative), <code>@</code> (répétitive/boucle), <code>PRIOR</code> &amp; <code>INTER</code> (priorité et interruptibilité).</li>
+              <li><strong>Exécutants :</strong> Utilisateur, Système, Interactif, Abstrait, Inconnu.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="diagram-box" style="margin:0;">
+              <svg viewBox="0 0 360 155" width="350" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+                <text x="180" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Symboles de la Notation Alternative MAD (Slide 25)</text>
+                <!-- Sequence -->
+                <line x1="45" y1="30" x2="45" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="20" y1="40" x2="70" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="20" y1="40" x2="20" y2="50" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="70" y1="40" x2="70" y2="50" stroke="#0f172a" stroke-width="1.6"/>
+                <text x="90" y="46" font-size="11" fill="#0f172a">Séquence (SEQ)</text>
+
+                <!-- Suite non ordonnée -->
+                <line x1="45" y1="62" x2="45" y2="72" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="20" y1="72" x2="70" y2="72" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="20" y1="72" x2="20" y2="82" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="70" y1="72" x2="70" y2="82" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="28" y1="77" x2="36" y2="67" stroke="#0f172a" stroke-width="1.4"/>
+                <line x1="54" y1="77" x2="62" y2="67" stroke="#0f172a" stroke-width="1.4"/>
+                <text x="90" y="78" font-size="11" fill="#0f172a">Suite non ordonnée</text>
+
+                <!-- Boucle -->
+                <line x1="45" y1="92" x2="45" y2="100" stroke="#0f172a" stroke-width="1.6"/>
+                <path d="M20,108 Q45,94 70,108" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                <path d="M20,114 Q45,100 70,114" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="90" y="109" font-size="11" fill="#0f172a">Boucle (@)</text>
+
+                <!-- Alternative -->
+                <line x1="45" y1="126" x2="22" y2="144" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="45" y1="126" x2="68" y2="144" stroke="#0f172a" stroke-width="1.6"/>
+                <text x="90" y="140" font-size="11" fill="#0f172a">Alternative (ALT) / avec traits = non stricte</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
